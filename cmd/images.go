@@ -27,8 +27,11 @@ var imagesListCmd = &cobra.Command{
 			return fmt.Errorf("unsupported output format: %s", outputFormat)
 		}
 
+		ctx, cancel := context.WithTimeout(context.Background(), timeout)
+		defer cancel()
+
 		client := registry.NewClient(defaultRegistry)
-		tags, err := client.ListTags(context.Background(), args[0])
+		tags, err := client.ListTags(ctx, args[0])
 		if err != nil {
 			return err
 		}
@@ -55,8 +58,11 @@ var imagesInspectCmd = &cobra.Command{
 			return fmt.Errorf("unsupported output format: %s", outputFormat)
 		}
 
+		ctx, cancel := context.WithTimeout(context.Background(), timeout)
+		defer cancel()
+
 		client := registry.NewClient(defaultRegistry)
-		metadata, err := client.InspectImage(context.Background(), args[0])
+		metadata, err := client.InspectImage(ctx, args[0])
 		if err != nil {
 			return err
 		}

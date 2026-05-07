@@ -3,11 +3,13 @@ package cmd
 import (
 	"os"
 	"sync"
+	"time"
 
 	"github.com/spf13/cobra"
 )
 
 var outputFormat string
+var timeout time.Duration
 
 var rootCmd = &cobra.Command{
 	Use:   "mychainctl",
@@ -25,6 +27,7 @@ func setupRoot() {
 		rootCmd.SetErr(os.Stderr)
 
 		rootCmd.PersistentFlags().StringVarP(&outputFormat, "output", "o", "table", "Output format: table or json")
+		rootCmd.PersistentFlags().DurationVar(&timeout, "timeout", 30*time.Second, "Timeout for registry operations")
 	})
 }
 
